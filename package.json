@@ -13,20 +13,20 @@
     "synth": "cdk synth"
   },
   "dependencies": {
-    "@aws-sdk/client-acm": "3.1097.0",
-    "@aws-sdk/client-cloudformation": "3.1097.0",
-    "@aws-sdk/client-cloudfront": "3.1097.0",
-    "@aws-sdk/client-route-53": "3.1097.0",
-    "@aws-sdk/client-s3": "3.1097.0",
-    "@aws-sdk/client-sts": "3.1097.0",
-    "aws-cdk-lib": "2.262.1",
-    "constructs": "10.5.0"
+    "@aws-sdk/client-acm": "3.1188.0",
+    "@aws-sdk/client-cloudformation": "3.1188.0",
+    "@aws-sdk/client-cloudfront": "3.1188.0",
+    "@aws-sdk/client-route-53": "3.1188.0",
+    "@aws-sdk/client-s3": "3.1188.0",
+    "@aws-sdk/client-sts": "3.1188.0",
+    "aws-cdk-lib": "2.278.0",
+    "constructs": "10.8.1"
   },
   "devDependencies": {
-    "@types/node": "^24.10.0",
-    "aws-cdk": "2.1133.0",
-    "tsx": "^4.21.0",
+    "@types/node": "^24.19.4",
+    "aws-cdk": "2.1149.0",
+    "tsx": "^4.23.15",
     "typescript": "~5.9.3",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.12"
   }
 }
