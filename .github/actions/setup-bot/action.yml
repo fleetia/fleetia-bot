@@ -1,0 +1,22 @@
+name: Set up Fleetia bot
+description: Install dependencies from the trusted .fleetia-bot checkout
+inputs:
+  cache:
+    description: Enable pnpm store caching only in jobs that never execute application code
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      with:
+        version: 11.25.0
+        package_json_file: .fleetia-bot/package.json
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      with:
+        node-version: "24"
+        cache: ${{ inputs.cache == 'true' && 'pnpm' || '' }}
+        cache-dependency-path: .fleetia-bot/pnpm-lock.yaml
+    - name: Install bot dependencies
+      shell: bash
+      working-directory: .fleetia-bot
+      run: pnpm install --frozen-lockfile
