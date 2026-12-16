@@ -35,16 +35,7 @@ jobs:
           ref: ${{ inputs.bot-ref }}
           path: .fleetia-bot
           persist-credentials: false
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-        with:
-          version: 11.25.0
-          package_json_file: .fleetia-bot/package.json
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: "24"
-      - name: Install bot dependencies
-        working-directory: .fleetia-bot
-        run: pnpm install --frozen-lockfile
+      - uses: ./.fleetia-bot/.github/actions/setup-bot
       - name: Resolve authorized request
         id: resolve
         working-directory: .fleetia-bot
@@ -79,16 +70,7 @@ jobs:
           ref: ${{ inputs.bot-ref }}
           path: .fleetia-bot
           persist-credentials: false
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-        with:
-          version: 11.25.0
-          package_json_file: .fleetia-bot/package.json
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: "24"
-      - name: Install bot dependencies
-        working-directory: .fleetia-bot
-        run: pnpm install --frozen-lockfile
+      - uses: ./.fleetia-bot/.github/actions/setup-bot
       - name: Assume preview role
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
@@ -122,16 +104,10 @@ jobs:
           ref: ${{ inputs.bot-ref }}
           path: .fleetia-bot
           persist-credentials: false
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: ./.fleetia-bot/.github/actions/setup-bot
+        # Never save an app-modified store for use by privileged jobs.
         with:
-          version: 11.25.0
-          package_json_file: .fleetia-bot/package.json
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: "24"
-      - name: Install bot dependencies
-        working-directory: .fleetia-bot
-        run: pnpm install --frozen-lockfile
+          cache: 'false'
       - name: Check out requested source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -193,16 +169,7 @@ jobs:
           ref: ${{ inputs.bot-ref }}
           path: .fleetia-bot
           persist-credentials: false
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-        with:
-          version: 11.25.0
-          package_json_file: .fleetia-bot/package.json
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: "24"
-      - name: Install bot dependencies
-        working-directory: .fleetia-bot
-        run: pnpm install --frozen-lockfile
+      - uses: ./.fleetia-bot/.github/actions/setup-bot
       - name: Download this run's build
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
